@@ -1,16 +1,49 @@
-# React + Vite
+# Monolith — Real-Time Messaging Backend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Production-grade Spring Boot 3 backend for real-time chat (React + STOMP client compatible).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Java 21, Spring Boot 3.4, Spring Security (JWT), WebSocket/STOMP
+- MongoDB, Redis (Lettuce, SSL-ready for Aiven)
+- Docker Compose for local development
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Copy environment template
+cp .env.example .env
 
-## Expanding the ESLint configuration
+# Start MongoDB + Redis
+docker compose up -d mongodb redis
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Run from project root (loads .env automatically via spring.config.import)
+./mvnw spring-boot:run
+```
+
+**IntelliJ:** Run `ChatBotApplication` with working directory = project root (`ChatBot`). The app loads `.env` from the project root automatically.
+
+## API Overview
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Login, returns JWT |
+| GET | `/api/rooms` | List user's rooms |
+| POST | `/api/rooms` | Create group/direct room |
+| POST | `/api/rooms/{id}/join` | Join group |
+| GET | `/api/rooms/{id}/messages` | Paginated messages |
+| GET | `/api/users/search?q=` | Search users |
+| POST | `/api/rooms/{id}/media` | Upload file |
+
+## WebSocket (STOMP)
+
+- Endpoint: `http://localhost:8080/ws?token=JWT_TOKEN` (SockJS supported)
+- Subscribe: `/topic/room/{roomId}`, `/queue/messages`, `/topic/presence`
+- Send: `/app/chat.send`, `/app/chat.private`, `/app/typing`
+
+## Environment Variables
+
+See `.env.example` for `MONGODB_URI`, `REDIS_*`, `JWT_SECRET`, `MEDIA_UPLOAD_DIR`.
+
+For Aiven Redis with SSL, set `REDIS_SSL_ENABLED=true`.
