@@ -1,4 +1,4 @@
-# Monolith — Real-Time Messaging Backend
+# Monolith — Real-Time Messaging 
 
 Production-grade Spring Boot 3 backend for real-time chat (React + STOMP client compatible).
 
