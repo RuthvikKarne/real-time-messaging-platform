@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: Monolith
+  config:
+    import: optional:file:.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/monolith}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8081
+
+app:
+  jwt:
+    # Override via JWT_SECRET in .env or environment (required in production)
+    secret: ${JWT_SECRET:change-me-to-a-256-bit-secret-in-production-min-32-chars}
+    expiration-ms: 86400000
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    ssl-enabled: ${REDIS_SSL_ENABLED:true}
+  media:
+    upload-dir: ${MEDIA_UPLOAD_DIR:./uploads}
+    max-size-bytes: 10485760
+    allowed-mime-types: image/jpeg,image/png,image/gif,image/webp,application/pdf
+
+logging:
+  level:
+    root: INFO
+    com.chatapp: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
