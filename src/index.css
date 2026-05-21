@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface antialiased;
+  }
+}
+
+/* Custom scrollbars matching the theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #353534;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444748;
+}
+
+/* Scrollbar hiding utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Structural 1px border fallback class */
+.structural-border {
+  border-color: #1A1A1A;
+}
+
+/* Floating label focus states */
+.group-focus-within\:top-0:focus-within { top: 0; }
+.group-focus-within\:scale-75:focus-within { transform: scale(0.75); }
+.group-focus-within\:-translate-y-1\/2:focus-within { transform: translateY(-50%) scale(0.75); }
+.group-focus-within\:text-primary:focus-within { color: #ffffff; }
+.group-focus-within\:border-primary:focus-within { border-color: #ffffff; }
+
+.has-value label {
+  top: 0;
+  transform: translateY(-50%) scale(0.75);
+  color: #ffffff;
+}
