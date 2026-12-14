@@ -3,7 +3,7 @@
   
   <h1 align="center">Real-Time Messaging Application</h1>
   <p align="center">
-    <strong>A production-grade full-stack real-time chat platform.</strong>
+    <strong>A full-stack real-time chat application.</strong>
   </p>
 
   <p align="center">
@@ -41,10 +41,10 @@
     <td width="50%" valign="top">
       <h3>Backend (Spring Boot)</h3>
       <ul>
-        <li><strong>Java 21 & Spring Boot 3.4.x:</strong> High-performance core.</li>
+        <li><strong>Java 21 & Spring Boot 3.4.x:</strong> REST API and WebSocket backend.</li>
         <li><strong>Spring Security + JWT:</strong> Stateless API and WebSocket handshake authentication.</li>
         <li><strong>MongoDB:</strong> Document storage for users, messages, and chat rooms.</li>
-        <li><strong>Redis:</strong> High-performance user presence tracking and session management.</li>
+        <li><strong>Redis:</strong> User presence tracking and session management.</li>
         <li><strong>Spring WebSockets:</strong> STOMP message broker for real-time events.</li>
       </ul>
     </td>
@@ -59,7 +59,7 @@
   <li>🟢 <strong>Presence Tracking:</strong> Live online/offline status updates powered by Redis session management.</li>
   <li>⌨️ <strong>Typing Indicators:</strong> See when someone is actively typing in a chat.</li>
   <li>🔒 <strong>Secure Auth:</strong> JWT-based authentication for both REST calls and STOMP connections.</li>
-  <li>🎨 <strong>Modern UI:</strong> Beautiful interface with contact modals, group settings drawers, and responsive design.</li>
+  <li>🎨 <strong>Responsive UI:</strong> Contact modals, group settings, and responsive layouts.</li>
 </ul>
 
 <hr />
