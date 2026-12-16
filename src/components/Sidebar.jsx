@@ -1,4 +1,3 @@
-import React from 'react';
 import { MessageSquare, Briefcase, Users, Archive, Settings, Plus } from 'lucide-react';
 
 export default function Sidebar({ 
