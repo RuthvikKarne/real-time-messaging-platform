@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">Real-time messaging platform architecture</title>
+  <desc id="desc">React client sends authenticated REST and STOMP WebSocket requests to Spring Boot. Services persist users, rooms, and messages in MongoDB and publish presence in Redis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090b13"/><stop offset="1" stop-color="#141729"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      text{font-family:Inter,ui-sans-serif,system-ui,sans-serif;fill:#e8eaf3}
+      .muted{fill:#a5adc2;font-size:15px}
+      .card{fill:#151a2a;stroke:#353c55;stroke-width:1.5}
+      .cap{font-size:13px;letter-spacing:2px;fill:#b3a5ff;font-weight:700}
+      .title{font-size:22px;font-weight:700}
+      .node{fill:none;stroke:#a78bfa;stroke-width:2}
+      .flow{fill:none;stroke:url(#accent);stroke-width:2.4;stroke-dasharray:8 10;animation:flow 2.2s linear infinite}
+      .flow.alt{animation-direction:reverse}
+      .dot{fill:#c4b5fd;filter:url(#glow);animation:pulse 1.8s ease-in-out infinite}
+      @keyframes flow{to{stroke-dashoffset:-36}}
+      @keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+      @media(prefers-reduced-motion:reduce){.flow,.dot{animation:none}}
+    </style>
+  </defs>
+  <rect width="1440" height="720" rx="24" fill="url(#bg)"/>
+  <text x="64" y="68" class="cap">SYSTEM OVERVIEW</text>
+  <text x="64" y="108" class="title" font-size="30">One conversation, two transport paths</text>
+  <text x="64" y="139" class="muted">REST handles identity and history. STOMP over WebSocket carries live chat events.</text>
+
+  <rect x="64" y="222" width="240" height="310" rx="18" class="card"/>
+  <text x="92" y="264" class="cap">CLIENT</text>
+  <text x="92" y="302" class="title">React + Vite</text>
+  <text x="92" y="339" class="muted">AuthContext · ChatContext</text>
+  <rect x="92" y="382" width="184" height="52" rx="10" fill="#24213c" stroke="#6750a4"/>
+  <text x="112" y="414" font-size="16">REST · JWT</text>
+  <rect x="92" y="450" width="184" height="52" rx="10" fill="#152c3a" stroke="#32758f"/>
+  <text x="112" y="482" font-size="16">STOMP · SockJS</text>
+
+  <rect x="454" y="202" width="330" height="350" rx="18" class="card"/>
+  <text x="484" y="246" class="cap">APPLICATION</text>
+  <text x="484" y="285" class="title">Spring Boot 3 · Java 21</text>
+  <rect x="484" y="318" width="270" height="74" rx="12" fill="#1b2033" stroke="#6657a8"/>
+  <text x="508" y="348" font-size="16" font-weight="700">Spring Security + JWT</text>
+  <text x="508" y="373" class="muted">Authenticate REST and WebSocket sessions</text>
+  <rect x="484" y="411" width="270" height="104" rx="12" fill="#1b2033" stroke="#3e7996"/>
+  <text x="508" y="443" font-size="16" font-weight="700">Room · Message · Presence services</text>
+  <text x="508" y="470" class="muted">Membership checks · receipts · typing</text>
+  <text x="508" y="494" class="muted">Live events via STOMP broker</text>
+
+  <rect x="948" y="236" width="210" height="120" rx="18" class="card"/>
+  <text x="978" y="278" class="cap">PERSISTENCE</text>
+  <text x="978" y="315" class="title">MongoDB</text>
+  <text x="978" y="340" class="muted">Users · rooms · messages</text>
+
+  <rect x="948" y="410" width="210" height="120" rx="18" class="card"/>
+  <text x="978" y="452" class="cap">PRESENCE</text>
+  <text x="978" y="489" class="title">Redis</text>
+  <text x="978" y="514" class="muted">Online state · sessions</text>
+
+  <rect x="1230" y="298" width="150" height="160" rx="18" class="card"/>
+  <text x="1256" y="342" class="cap">EVENTS</text>
+  <text x="1256" y="382" class="title">WebSocket</text>
+  <text x="1256" y="414" class="muted">Messages</text>
+  <text x="1256" y="437" class="muted">Typing · presence</text>
+
+  <path d="M304 407 C360 407 390 355 454 355" class="flow"/>
+  <circle cx="360" cy="393" r="5" class="dot"/>
+  <text x="342" y="330" class="muted">HTTPS</text>
+  <path d="M454 475 C390 475 362 477 304 477" class="flow alt"/>
+  <text x="330" y="516" class="muted">live updates</text>
+
+  <path d="M784 346 C855 346 876 296 948 296" class="flow"/>
+  <circle cx="857" cy="334" r="5" class="dot"/>
+  <path d="M784 459 C866 459 872 470 948 470" class="flow alt"/>
+  <circle cx="862" cy="461" r="5" class="dot"/>
+
+  <path d="M784 427 C1002 182 1128 210 1230 326" class="flow"/>
+  <circle cx="1059" cy="246" r="5" class="dot"/>
+  <path d="M1230 430 C1104 560 933 590 784 492" class="flow alt"/>
+  <text x="928" y="604" class="muted">authorized room events return to subscribers</text>
+  <text x="64" y="666" class="muted">Authentication and membership are checked by the backend before private room data is sent.</text>
+</svg>
