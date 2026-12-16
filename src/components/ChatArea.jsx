@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Video, Phone, MoreVertical, Plus, Smile, Paperclip, Send, CheckCheck, Check, Menu, MessageSquare } from 'lucide-react';
 
 export default function ChatArea({ 
