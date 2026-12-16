@@ -73,10 +73,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('user');
   };
 
-  if (loading) {
-    return <div>Loading...</div>; // Could be a nicer loading spinner
-  }
-
   return (
     <AuthContext.Provider value={{ user, token, isAuthenticated: !!token, login, register, logout }}>
       {children}
