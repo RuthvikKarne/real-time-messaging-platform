@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Smile, Compass, Heart } from 'lucide-react';
 
 export default function StickerPicker({ isOpen, onClose, onSelectSticker }) {
