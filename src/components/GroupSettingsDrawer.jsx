@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, VolumeX, Trash2, LogOut, Info, ShieldCheck } from 'lucide-react';
 
 export default function GroupSettingsDrawer({ isOpen, onClose, chat, onClearHistory, onLeaveGroup }) {
