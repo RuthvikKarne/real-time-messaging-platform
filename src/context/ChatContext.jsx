@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import api from '../services/api';
 import { wsService } from '../services/websocket';
 import { useAuth } from './AuthContext';
@@ -10,6 +10,11 @@ export const ChatProvider = ({ children }) => {
   
   const [rooms, setRooms] = useState([]);
   const [activeRoom, setActiveRoom] = useState(null);
+  const activeRoomRef = useRef(activeRoom);
+
+  useEffect(() => {
+    activeRoomRef.current = activeRoom;
+  }, [activeRoom]);
   const [messages, setMessages] = useState({}); // { roomId: [messages] }
   const [contacts, setContacts] = useState([]);
   const [isConnected, setIsConnected] = useState(false);
@@ -84,7 +89,7 @@ export const ChatProvider = ({ children }) => {
     // Update last message in rooms list
     setRooms(prev => prev.map(room => {
       if (room.id === roomId) {
-        return { ...room, lastMessage: message, unreadCount: activeRoom?.id === roomId ? 0 : (room.unreadCount || 0) + 1 };
+        return { ...room, lastMessage: message, unreadCount: activeRoomRef.current?.id === roomId ? 0 : (room.unreadCount || 0) + 1 };
       }
       return room;
     }));
