@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Search, Send } from 'lucide-react';
 
 export default function ContactModal({ isOpen, onClose, onAddContact }) {
