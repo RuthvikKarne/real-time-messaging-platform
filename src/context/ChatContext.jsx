@@ -20,27 +20,7 @@ export const ChatProvider = ({ children }) => {
     activeRoomRef.current = activeRoom;
   }, [activeRoom]);
 
-  // Initialize data and connect WebSocket when authenticated
-  useEffect(() => {
-    if (isAuthenticated && user) {
-      fetchInitialData();
-      connectWebSocket();
-    } else {
-      // Cleanup on logout
-      wsService.disconnect();
-      setIsConnected(false);
-      setRooms([]);
-      setActiveRoom(null);
-      setMessages({});
-      setContacts([]);
-    }
-    
-    return () => {
-      wsService.disconnect();
-    };
-  }, [isAuthenticated, user]);
-
-  const fetchInitialData = async () => {
+  const fetchInitialData = useCallback(async () => {
     try {
       const [roomsRes, contactsRes] = await Promise.all([
         api.get('/rooms'),
@@ -51,26 +31,7 @@ export const ChatProvider = ({ children }) => {
     } catch (error) {
       console.error('Error fetching initial chat data:', error);
     }
-  };
-
-  const connectWebSocket = async () => {
-    try {
-      await wsService.connect();
-      setIsConnected(true);
-      
-      // Subscribe to private messages
-      wsService.subscribe('/user/queue/messages', (message) => {
-        handleIncomingMessage(message);
-      });
-      
-      // Subscribe to public/room messages (if applicable, based on backend structure)
-      // The backend has @MessageMapping("/chat.send") -> SimpMessagingTemplate.convertAndSendToUser(recipientId, "/queue/messages", chatMessage)
-      // So /user/queue/messages is the main one.
-    } catch (error) {
-      console.error('Failed to connect to WebSocket', error);
-      setIsConnected(false);
-    }
-  };
+  }, []);
 
   const handleIncomingMessage = useCallback((message) => {
     const roomId = message.roomId;
@@ -94,7 +55,46 @@ export const ChatProvider = ({ children }) => {
       }
       return room;
     }));
-  }, [activeRoom]);
+  }, []);
+
+  const connectWebSocket = useCallback(async () => {
+    try {
+      await wsService.connect();
+      setIsConnected(true);
+      
+      // Subscribe to private messages
+      wsService.subscribe('/user/queue/messages', (message) => {
+        handleIncomingMessage(message);
+      });
+      
+      // Subscribe to public/room messages (if applicable, based on backend structure)
+      // The backend has @MessageMapping("/chat.send") -> SimpMessagingTemplate.convertAndSendToUser(recipientId, "/queue/messages", chatMessage)
+      // So /user/queue/messages is the main one.
+    } catch (error) {
+      console.error('Failed to connect to WebSocket', error);
+      setIsConnected(false);
+    }
+  }, [handleIncomingMessage]);
+
+  // Initialize data and connect WebSocket when authenticated.
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      void fetchInitialData();
+      void connectWebSocket();
+    } else {
+      wsService.disconnect();
+      // Clear tenant-scoped state after logout.
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setIsConnected(false);
+      setRooms([]);
+      setActiveRoom(null);
+      setMessages({});
+      setContacts([]);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+
+    return () => wsService.disconnect();
+  }, [isAuthenticated, user, fetchInitialData, connectWebSocket]);
 
   const loadMessages = async (roomId) => {
     if (!messages[roomId]) {
