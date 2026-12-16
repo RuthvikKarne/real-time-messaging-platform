@@ -1,4 +1,4 @@
-name: Frontend CI
+name: Project CI
 
 on:
   push:
@@ -25,3 +25,21 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: realtimechatapplication/ChatBot
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: realtimechatapplication/ChatBot/pom.xml
+      - name: Run backend tests
+        run: ./mvnw --batch-mode test
