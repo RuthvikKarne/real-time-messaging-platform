@@ -10,14 +10,15 @@ export const ChatProvider = ({ children }) => {
   
   const [rooms, setRooms] = useState([]);
   const [activeRoom, setActiveRoom] = useState(null);
+  const [messages, setMessages] = useState({}); // { roomId: [messages] }
+  const [contacts, setContacts] = useState([]);
+  const [isConnected, setIsConnected] = useState(false);
+
   const activeRoomRef = useRef(activeRoom);
 
   useEffect(() => {
     activeRoomRef.current = activeRoom;
   }, [activeRoom]);
-  const [messages, setMessages] = useState({}); // { roomId: [messages] }
-  const [contacts, setContacts] = useState([]);
-  const [isConnected, setIsConnected] = useState(false);
 
   // Initialize data and connect WebSocket when authenticated
   useEffect(() => {
