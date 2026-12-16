@@ -15,8 +15,7 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      setLoading(false);
-    };
+      };
     window.addEventListener('unauthorized', handleUnauthorized);
     setLoading(false);
 
