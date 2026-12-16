@@ -79,18 +79,18 @@ export const ChatProvider = ({ children }) => {
   // Initialize data and connect WebSocket when authenticated.
   useEffect(() => {
     if (isAuthenticated && user) {
+      // Load server data after authentication; the setters run after the API response.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       void fetchInitialData();
       void connectWebSocket();
     } else {
       wsService.disconnect();
       // Clear tenant-scoped state after logout.
-      /* eslint-disable react-hooks/set-state-in-effect */
       setIsConnected(false);
       setRooms([]);
       setActiveRoom(null);
       setMessages({});
       setContacts([]);
-      /* eslint-enable react-hooks/set-state-in-effect */
     }
 
     return () => wsService.disconnect();
