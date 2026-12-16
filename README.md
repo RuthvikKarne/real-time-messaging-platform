@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/RuthvikKarne/real-time-messaging-platform/actions/workflows/frontend-ci.yml"><img src="https://github.com/RuthvikKarne/real-time-messaging-platform/actions/workflows/frontend-ci.yml/badge.svg" alt="Project CI" /></a>
-  <a href="https://github.com/RuthvikKarne/real-time-messaging-platform"><img src="https://img.shields.io/badge/Tests-1%20context%20smoke%20test-blue?style=flat" alt="One Spring context smoke test" /></a>
 </p>
 
 <h2>🌟 Overview</h2>
@@ -56,6 +55,12 @@
   </tr>
 </table>
 
+<div align="center">
+  <img src="./docs/architecture.svg" width="100%" alt="Animated architecture diagram: React client uses REST and STOMP with Spring Boot; MongoDB persists chat data and Redis tracks presence." />
+</div>
+
+<p align="center"><a href="#local-quality-checks">Run the project locally</a> · <a href="https://github.com/RuthvikKarne/real-time-messaging-platform/actions/workflows/frontend-ci.yml">View CI</a></p>
+
 <hr />
 
 <h2>🚀 Key Features</h2>
@@ -68,6 +73,21 @@
 </ul>
 
 <hr />
+
+<h2 id="local-quality-checks">🧪 Quality Checks</h2>
+<p>The backend suite covers authentication conflicts, password hashing, username/email login, invalid credentials, and Spring context startup.</p>
+
+<pre><code>cd realtimechatapplication/ChatBot
+bash ./mvnw --batch-mode test
+</code></pre>
+
+<p>The frontend checks run from the repository root:</p>
+<pre><code>npm ci
+npm run lint
+npm run build
+</code></pre>
+
+<p>All four checks run in GitHub Actions on pushes and pull requests.</p>
 
 <h2>💻 Quick Start (Local Development)</h2>
 
