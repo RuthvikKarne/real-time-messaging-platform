@@ -4,9 +4,18 @@ import api from '../services/api';
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem('user');
+    if (!storedUser) return null;
+
+    try {
+      return JSON.parse(storedUser);
+    } catch {
+      localStorage.removeItem('user');
+      return null;
+    }
+  });
+  const [token, setToken] = useState(() => localStorage.getItem('token'));
 
   useEffect(() => {
     // Listen for unauthorized events to clear session
@@ -17,7 +26,6 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem('user');
       };
     window.addEventListener('unauthorized', handleUnauthorized);
-    setLoading(false);
 
     return () => {
       window.removeEventListener('unauthorized', handleUnauthorized);
