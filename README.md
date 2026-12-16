@@ -19,7 +19,7 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/RuthvikKarne/real-time-messaging-platform/actions"><img src="https://img.shields.io/badge/CI-not%20configured-lightgrey?style=flat&logo=githubactions&logoColor=white" alt="CI not configured" /></a>
+  <a href="https://github.com/RuthvikKarne/real-time-messaging-platform/actions/workflows/frontend-ci.yml"><img src="https://github.com/RuthvikKarne/real-time-messaging-platform/actions/workflows/frontend-ci.yml/badge.svg" alt="Frontend CI" /></a>
   <a href="https://github.com/RuthvikKarne/real-time-messaging-platform"><img src="https://img.shields.io/badge/Tests-1%20context%20smoke%20test-blue?style=flat" alt="One Spring context smoke test" /></a>
 </p>
 
