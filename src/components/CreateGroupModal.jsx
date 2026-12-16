@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Camera, Search, Check } from 'lucide-react';
 
 export default function CreateGroupModal({ isOpen, onClose, onCreateGroup, contactsList }) {
