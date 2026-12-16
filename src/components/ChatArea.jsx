@@ -32,7 +32,7 @@ export default function ChatArea({
       onSendMessage('', selectedSticker);
       setSelectedSticker(null); // Reset after sending
     }
-  }, [selectedSticker]);
+  }, [selectedSticker, onSendMessage, setSelectedSticker]);
 
   if (!activeChat) {
     return (
