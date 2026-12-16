@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import AuthGate from './components/AuthGate';
 import Sidebar from './components/Sidebar';
@@ -10,7 +10,6 @@ import StickerPicker from './components/StickerPicker';
 import './App.css';
 
 import { useAuth } from './context/AuthContext';
-import { useChat } from './context/ChatContext';
 
 export default function App() {
   const { user: currentUser, isAuthenticated } = useAuth();
