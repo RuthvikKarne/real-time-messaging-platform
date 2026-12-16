@@ -42,4 +42,4 @@ jobs:
           cache: maven
           cache-dependency-path: realtimechatapplication/ChatBot/pom.xml
       - name: Run backend tests
-        run: ./mvnw --batch-mode test
+        run: bash ./mvnw --batch-mode test
