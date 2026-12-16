@@ -18,6 +18,11 @@
 
 <br />
 
+<p align="center">
+  <a href="https://github.com/RuthvikKarne/real-time-messaging-platform/actions"><img src="https://img.shields.io/badge/CI-not%20configured-lightgrey?style=flat&logo=githubactions&logoColor=white" alt="CI not configured" /></a>
+  <a href="https://github.com/RuthvikKarne/real-time-messaging-platform"><img src="https://img.shields.io/badge/Tests-1%20context%20smoke%20test-blue?style=flat" alt="One Spring context smoke test" /></a>
+</p>
+
 <h2>🌟 Overview</h2>
 <p>
   This project is a modern real-time chat application featuring a <strong>React 19 (Vite)</strong> frontend and a <strong>Spring Boot 3</strong> backend. The system utilizes a hybrid architecture: REST APIs handle stateless transactions like authentication and chat history, while <strong>WebSockets (STOMP over SockJS)</strong> provide instant duplex message delivery, typing indicators, and real-time presence tracking.
@@ -67,7 +72,7 @@
 <h2>💻 Quick Start (Local Development)</h2>
 
 <h3>1. Backend Setup</h3>
-<p>Ensure you have Java 21, Docker, and Maven installed.</p>
+<p>Ensure you have Java 21, Docker, and Maven installed. These commands start the backend and its MongoDB and Redis dependencies locally.</p>
 <pre><code># 1. Navigate to the backend directory
 cd realtimechatapplication/ChatBot
 
@@ -83,7 +88,7 @@ docker compose up -d mongodb redis
 <p><em>The backend will be available at <code>http://localhost:8080</code>.</em></p>
 
 <h3>2. Frontend Setup</h3>
-<p>Ensure you have Node.js installed.</p>
+<p>In a second terminal, return to the repository root before starting the Vite frontend.</p>
 <pre><code># 1. Navigate to the project root
 cd ..
 
@@ -94,6 +99,19 @@ npm install
 npm run dev
 </code></pre>
 <p><em>The frontend will be available at <code>http://localhost:5173</code>.</em></p>
+
+<hr />
+
+<h2>🧪 Tests</h2>
+<p>The backend currently includes one Spring Boot application context smoke test. Run it from the backend directory:</p>
+<pre><code>cd realtimechatapplication/ChatBot
+./mvnw test
+</code></pre>
+<p>This verifies that the Spring context loads with the test profile; it does not cover the REST endpoints, JWT rules, or WebSocket message flows. The frontend has lint and production build scripts:</p>
+<pre><code># From the repository root
+npm run lint
+npm run build
+</code></pre>
 
 <hr />
 
